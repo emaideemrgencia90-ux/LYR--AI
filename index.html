@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12">
+<title>LYRØ — Assistente</title>
+<style>
+:root{color-scheme:dark;--bg:#080b12;--panel:#101725;--line:#263247;--text:#edf3ff;--muted:#9aa9bf;--accent:#72e6c1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#193044 0,transparent 42%),var(--bg);color:var(--text);font:16px system-ui, sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{padding:20px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#72e6c1,#5b8cff);color:#071018;display:grid;place-items:center;font-weight:900;font-size:22px}
+h1{font-size:18px;margin:0;letter-spacing:.08em}header p{margin:2px 0 0;color:var(--muted);font-size:12px}
+main{width:min(850px,100%);margin:0 auto;flex:1;display:flex;flex-direction:column;padding:22px 16px;gap:16px}
+.welcome{margin:auto 0 0;text-align:center;padding:26px 10px}.welcome h2{font-size:clamp(26px,6vw,38px);margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
+#chat{display:flex;flex-direction:column;gap:12px;overflow:auto}
+.msg{max-width:88%;padding:12px 15px;border:1px solid var(--line);border-radius:17px;white-space:pre-wrap;line-height:1.45}
+.user{align-self:flex-end;background:#17312f;border-color:#28594f}.assistant{align-self:flex-start;background:var(--panel)}
+.note{font-size:12px;color:var(--muted);text-align:center}
+form{display:flex;gap:8px;padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:18px;margin-top:auto}
+input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;padding:9px}
+button{border:0;border-radius:13px;padding:0 18px;background:var(--accent);color:#071018;font-weight:800;font-size:15px}
+button:disabled{opacity:.5}footer{text-align:center;color:var(--muted);font-size:11px;padding:0 12px 14px}
+</style>
+</head>
+<body>
+<header><div class="logo">Ø</div><div><h1>LYRØ</h1><p>Assistente adaptável</p></div></header>
+<main>
+<section class="welcome" id="welcome"><h2>Olá. Eu sou LYRØ.</h2><p>Uma base inicial para seu assistente pessoal.</p></section>
+<section id="chat" aria-live="polite"></section>
+<div class="note">Protótipo inicial · suas conversas ficam salvas neste navegador</div>
+<form id="form"><input id="prompt" autocomplete="off" placeholder="Escreva uma mensagem..." aria-label="Mensagem"><button id="send" type="submit">Enviar</button></form>
+</main>
+<footer>LYRØ · versão inicial</footer>
+<script>
+const chat=document.querySelector('#chat'),form=document.querySelector('#form'),input=document.querySelector('#prompt'),welcome=document.querySelector('#welcome');
+let history=[];
+try{history=JSON.parse(localStorage.getItem('lyro-history')||'[]')}catch{history=[]}
+function render(){chat.replaceChildren();welcome.hidden=history.length>0;for(const m of history){const el=document.createElement('div');el.className='msg '+(m.role==='user'?'user':'assistant');el.textContent=m.text;chat.append(el)}chat.scrollTop=chat.scrollHeight}
+function save(){try{localStorage.setItem('lyro-history',JSON.stringify(history.slice(-100)))}catch{}}
+form.addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text)return;history.push({role:'user',text});history.push({role:'assistant',text:'Recebi sua mensagem. Esta versão já tem interface e memória local, mas ainda não está conectada a um modelo de IA. A próxima etapa é integrar um serviço de IA de forma segura.'});input.value='';save();render()});
+render();
+</script>
+</body>
+</html>
