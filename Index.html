@@ -105,5 +105,36 @@ input.addEventListener('keydown',e=>{
  if(e.key==='Enter')send();
 });
 </script>
+// MEMÓRIA LOCAL DA LYRO
+const savedMessages = localStorage.getItem('lyro_messages');
+
+if (savedMessages) {
+  try {
+    const history = JSON.parse(savedMessages);
+
+    welcome.style.display = history.length ? 'none' : '';
+
+    history.forEach(item => {
+      const message = document.createElement('div');
+      message.className = item.className;
+      message.textContent = item.text;
+      messages.appendChild(message);
+    });
+  } catch (error) {
+    localStorage.removeItem('lyro_messages');
+  }
+}
+
+const memoryObserver = new MutationObserver(() => {
+  const history = Array.from(messages.children).map(item => ({
+    className: item.className,
+    text: item.textContent
+  }));
+
+  localStorage.setItem('lyro_messages', JSON.stringify(history));
+});
+
+memoryObserver.observe(messages, { childList: true });
+
 </body>
 </html>
