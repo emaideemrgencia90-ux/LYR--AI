@@ -1,30 +1,33 @@
-# LYRØ AI
+# TITAN AI
 
-Assistente pessoal com interface web/PWA e backend conectado a um gateway OpenAI-compatible (FreeLLMAPI).
+Aplicativo web/PWA de assistente inteligente. O LYRØ é o motor/base de conversação; TITAN é a experiência principal.
 
-## Funcionalidades
-- Interface web responsiva e instalável como PWA.
-- Histórico local, exportação e limpeza da conversa.
-- Cache básico para abrir a interface offline após o primeiro carregamento.
-- Endpoint `/api/chat` conectado ao FreeLLMAPI.
-- Modelo padrão `auto`, com possibilidade de sobrescrever por mensagem.
+## Recursos
+- Interface responsiva para celular e desktop.
+- Conversas múltiplas com títulos automáticos.
+- Histórico local por conversa, exportação e exclusão.
+- Modos de roteamento FreeLLMAPI: auto, smart, fast, reliable, balanced e cheap.
+- Backend server-side com chave fora do navegador.
+- Endpoint de status e endpoint de catálogo de modelos.
+- PWA com cache da interface para acesso offline.
 
-## Configuração do backend
-Configure estas variáveis de ambiente no provedor que hospeda as Pages Functions:
+## Integração FreeLLMAPI
+Configure secrets/variáveis no host que executa Cloudflare Pages Functions:
+- `FREELLMAPI_BASE_URL`: URL pública do gateway, sem chave e sem barra final.
+- `FREELLMAPI_API_KEY`: chave unificada, como secret.
+- `FREELLMAPI_MODEL`: opcional, padrão `auto`.
 
-- `FREELLMAPI_BASE_URL`: URL pública do servidor FreeLLMAPI, por exemplo `https://seu-gateway.example` (sem segredo).
-- `FREELLMAPI_API_KEY`: chave unificada do FreeLLMAPI. Mantenha como secret, nunca no frontend.
-- `FREELLMAPI_MODEL`: opcional; padrão `auto`.
+A função de chat chama `/v1/chat/completions` com Bearer auth. A função de modelos chama `/v1/models`.
 
-O endpoint usa `/v1/chat/completions` e autenticação Bearer. Se a URL já terminar em `/v1`, não adiciona outro `/v1`.
+## Publicação
+GitHub Pages não executa as funções de backend. Para ativar a IA, publique o repositório em Cloudflare Pages ou outro host compatível com Pages Functions, e configure os secrets no painel do host. O gateway precisa ter URL acessível pela internet; `localhost` não funciona como URL de um servidor remoto.
 
-## Hospedagem
-GitHub Pages serve apenas arquivos estáticos e não executa `functions/api/chat.js`. Para ter IA online, publique o projeto em uma plataforma compatível com Pages Functions e configure as variáveis secretas acima. O endereço do FreeLLMAPI precisa ser acessível publicamente pela hospedagem; `localhost` do celular não funciona como endereço remoto.
+## Segurança e limites
+- A chave nunca deve ser incluída no frontend nem no Git.
+- Configure proteção contra abuso, autenticação e limites de requisições no host antes de expor o endpoint publicamente.
+- O histórico fica no armazenamento local do navegador e não é sincronizado entre dispositivos.
+- Serviços e contas devem respeitar os requisitos de idade; envolva um responsável quando necessário.
+- A IA pode errar; confira decisões e informações importantes.
 
-## Segurança
-- Não coloque chaves de API no JavaScript, HTML, manifest ou repositório.
-- Configure limites de uso e autenticação na camada de hospedagem antes de disponibilizar publicamente.
-- O histórico atual fica no armazenamento local do navegador.
-- Verifique os requisitos de idade do serviço e peça ajuda de um responsável para contas e chaves quando necessário.
-
-Veja `ARCHITECTURE.md` para detalhes técnicos.
+## Desenvolvimento
+O projeto é estático no frontend e usa Cloudflare Pages Functions em `functions/api/`. Não há etapa de build obrigatória para a interface.
