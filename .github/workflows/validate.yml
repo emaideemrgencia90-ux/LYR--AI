@@ -1,14 +1,11 @@
-name: Validate LYRØ
-
+name: Validate TITAN AI
 on:
   push:
     branches: ["main"]
   pull_request:
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -17,13 +14,15 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Validate manifest JSON
+      - name: Validate manifest
         run: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
-      - name: Check JavaScript syntax
+      - name: Validate JavaScript syntax
         run: |
-          node --check service-worker.js
-          node --check functions/api/chat.js
-      - name: Check required app files
+          node --input-type=module --check < service-worker.js
+          node --input-type=module --check < functions/api/chat.js
+          node --input-type=module --check < functions/api/models.js
+          node --input-type=module --check < functions/api/health.js
+      - name: Validate required files
         run: |
           test -s index.html
           test -s manifest.webmanifest
