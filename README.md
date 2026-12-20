@@ -1,21 +1,30 @@
-# LYRØ
+# LYRØ AI
 
-Assistente pessoal com personalidade adaptável ao contexto.
+Assistente pessoal com interface web/PWA e backend conectado a um gateway OpenAI-compatible (FreeLLMAPI).
 
-## O que já existe
-- Interface web responsiva em `index.html`.
+## Funcionalidades
+- Interface web responsiva e instalável como PWA.
 - Histórico local, exportação e limpeza da conversa.
-- Manifesto PWA, ícone e cache básico para uso offline após o primeiro carregamento.
-- Interface preparada para conversar com o endpoint `/api/chat`.
-- Esqueleto de backend em `functions/api/chat.js`, desativado por padrão.
+- Cache básico para abrir a interface offline após o primeiro carregamento.
+- Endpoint `/api/chat` conectado ao FreeLLMAPI.
+- Modelo padrão `auto`, com possibilidade de sobrescrever por mensagem.
 
-## Estado real
-**A IA ainda não está online.** GitHub Pages hospeda arquivos estáticos e não executa Cloudflare Pages Functions. O backend foi preparado para uma futura hospedagem compatível, mas ainda exige configuração de provedor, controle de acesso e limite de requisições.
+## Configuração do backend
+Configure estas variáveis de ambiente no provedor que hospeda as Pages Functions:
+
+- `FREELLMAPI_BASE_URL`: URL pública do servidor FreeLLMAPI, por exemplo `https://seu-gateway.example` (sem segredo).
+- `FREELLMAPI_API_KEY`: chave unificada do FreeLLMAPI. Mantenha como secret, nunca no frontend.
+- `FREELLMAPI_MODEL`: opcional; padrão `auto`.
+
+O endpoint usa `/v1/chat/completions` e autenticação Bearer. Se a URL já terminar em `/v1`, não adiciona outro `/v1`.
+
+## Hospedagem
+GitHub Pages serve apenas arquivos estáticos e não executa `functions/api/chat.js`. Para ter IA online, publique o projeto em uma plataforma compatível com Pages Functions e configure as variáveis secretas acima. O endereço do FreeLLMAPI precisa ser acessível publicamente pela hospedagem; `localhost` do celular não funciona como endereço remoto.
 
 ## Segurança
-- Nunca coloque chaves de API no JavaScript do navegador ou em arquivos públicos.
-- Não ative o endpoint publicamente sem autenticação e proteção contra abuso.
-- Verifique os requisitos de idade do serviço escolhido e peça ajuda de um responsável quando necessário.
-- O histórico atual fica no armazenamento local do navegador; limpar os dados do site pode apagá-lo.
+- Não coloque chaves de API no JavaScript, HTML, manifest ou repositório.
+- Configure limites de uso e autenticação na camada de hospedagem antes de disponibilizar publicamente.
+- O histórico atual fica no armazenamento local do navegador.
+- Verifique os requisitos de idade do serviço e peça ajuda de um responsável para contas e chaves quando necessário.
 
 Veja `ARCHITECTURE.md` para detalhes técnicos.
