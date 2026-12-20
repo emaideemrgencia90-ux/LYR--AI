@@ -1,90 +1,70 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#080b12">
-<meta name="description" content="LYRØ — seu assistente pessoal adaptável.">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<title>LYRØ — Assistente</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b12"><meta name="description" content="TITAN AI — assistente inteligente com motor LYRØ.">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>TITAN AI</title>
 <style>
-:root{color-scheme:dark;--bg:#080b12;--panel:#101725;--line:#263247;--text:#edf3ff;--muted:#9aa9bf;--accent:#72e6c1}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#193044 0,transparent 42%),var(--bg);color:var(--text);font:16px system-ui,sans-serif;min-height:100vh;display:flex;flex-direction:column}
-header{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px}
-.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#72e6c1,#5b8cff);color:#071018;display:grid;place-items:center;font-weight:900;font-size:22px}
-h1{font-size:18px;margin:0;letter-spacing:.08em}header p{margin:2px 0 0;color:var(--muted);font-size:12px}
-main{width:min(850px,100%);margin:0 auto;flex:1;display:flex;flex-direction:column;padding:18px 16px;gap:14px}
-.toolbar{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
-.small{background:#172234;color:var(--text);border:1px solid var(--line);padding:8px 11px;border-radius:10px;font-size:12px}
-.welcome{margin:auto 0 0;text-align:center;padding:26px 10px}.welcome h2{font-size:clamp(26px,6vw,38px);margin:0 0 8px}.welcome p{color:var(--muted);margin:0}
-#chat{display:flex;flex-direction:column;gap:12px;overflow:auto;max-height:58vh}
-.msg{max-width:88%;padding:12px 15px;border:1px solid var(--line);border-radius:17px;white-space:pre-wrap;line-height:1.45;overflow-wrap:anywhere}
-.user{align-self:flex-end;background:#17312f;border-color:#28594f}.assistant{align-self:flex-start;background:var(--panel)}
-.note{font-size:12px;color:var(--muted);text-align:center}
-form{display:flex;gap:8px;padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:18px;margin-top:auto}
-input{flex:1;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:inherit;padding:9px}
-button{cursor:pointer;border:0;border-radius:13px;padding:0 18px;background:var(--accent);color:#071018;font-weight:800;font-size:15px}
-button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-footer{text-align:center;color:var(--muted);font-size:11px;padding:0 12px 14px}
-@media(max-width:480px){main{padding:14px 11px}.msg{max-width:94%}form{gap:4px}form button{padding:0 13px}}
+:root{color-scheme:dark;--bg:#080b12;--panel:#101725;--panel2:#141f30;--line:#263247;--text:#edf3ff;--muted:#9aa9bf;--accent:#72e6c1;--danger:#ff8e8e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#193044 0,transparent 42%),var(--bg);color:var(--text);font:15px system-ui,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:grid;grid-template-columns:260px minmax(0,1fr)}
+aside{border-right:1px solid var(--line);background:#0b111c;padding:16px;display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:11px;padding:4px 2px 14px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#72e6c1,#5b8cff);color:#071018;display:grid;place-items:center;font-weight:900;font-size:22px}.brand h1{font-size:17px;letter-spacing:.1em;margin:0}.brand p{font-size:11px;color:var(--muted);margin:2px 0 0}
+.newchat{border:0;border-radius:12px;background:var(--accent);color:#071018;font-weight:800;padding:12px}
+.section-label{font-size:10px;letter-spacing:.14em;color:#8190a6;text-transform:uppercase;margin:8px 4px 0}
+#threads{display:flex;flex-direction:column;gap:5px;overflow:auto;max-height:48vh}
+.thread{display:flex;gap:6px;align-items:center}.thread button{border:1px solid transparent;background:transparent;color:var(--muted);text-align:left;border-radius:9px;padding:9px 10px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.thread button.active,.thread button:hover{background:var(--panel2);border-color:var(--line);color:var(--text)}.delete{flex:0 0 30px!important;text-align:center!important;padding:7px 0!important}
+.side-bottom{margin-top:auto;display:grid;gap:8px}.side-btn{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:9px;border-radius:10px;font-size:12px}
+main{min-width:0;display:flex;flex-direction:column;max-width:1040px;width:100%;margin:0 auto;padding:0 22px 16px}
+.topbar{height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:10px}.top-title{font-size:13px;color:var(--muted)}.top-actions{display:flex;align-items:center;gap:8px}
+select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;max-width:190px}
+.iconbtn{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;padding:8px 10px;font-size:12px}
+#chat{flex:1;overflow:auto;display:flex;flex-direction:column;gap:16px;padding:22px 0;min-height:50vh;max-height:calc(100vh - 190px)}
+.welcome{margin:auto;text-align:center;padding:30px 10px}.welcome h2{font-size:clamp(28px,5vw,42px);margin:0 0 9px;letter-spacing:-.04em}.welcome p{color:var(--muted);margin:0 0 24px}.suggestions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.suggestions button{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:#c6d2e4;font-size:12px}
+.message{display:flex;gap:11px;max-width:850px;width:100%;margin:0 auto}.avatar{width:30px;height:30px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center;font-size:11px;flex:0 0 30px}.message.user .avatar{background:#17312f;color:var(--accent)}.bubble{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;padding:3px 0;min-width:0}.message.user .bubble{background:#101b28;border:1px solid var(--line);border-radius:14px;padding:11px 14px}.meta{font-size:10px;color:var(--muted);margin-top:6px}
+.composer-wrap{max-width:850px;width:100%;margin:0 auto}.composer{display:flex;align-items:flex-end;gap:8px;padding:9px;background:var(--panel);border:1px solid var(--line);border-radius:17px}.composer textarea{flex:1;min-width:0;max-height:180px;resize:vertical;background:transparent;border:0;outline:0;color:var(--text);padding:8px;font:inherit;line-height:1.45}.send{border:0;border-radius:12px;background:var(--accent);color:#071018;font-weight:850;padding:11px 17px}.send:disabled{opacity:.5;cursor:wait}.hint{font-size:10px;color:#78879d;text-align:center;margin-top:8px}
+.status{font-size:11px;color:var(--muted);padding:0 2px}.status.error{color:var(--danger)}
+.overlay{display:none}
+@media(max-width:720px){.app{grid-template-columns:1fr}aside{display:none;position:fixed;z-index:5;inset:0 auto 0 0;width:min(290px,85vw);box-shadow:20px 0 60px #0009}.app.menu-open aside{display:flex}.overlay{display:block;position:fixed;inset:0;background:#0009;z-index:4;opacity:0;pointer-events:none}.app.menu-open .overlay{opacity:1;pointer-events:auto}main{padding:0 13px 13px}.topbar{height:58px}#chat{max-height:calc(100vh - 155px);padding:16px 0}.top-title{display:none}}
 </style>
 </head>
 <body>
-<header><div class="logo">Ø</div><div><h1>LYRØ</h1><p>Assistente adaptável · protótipo</p></div></header>
+<div class="app" id="app">
+<div class="overlay" id="overlay"></div>
+<aside>
+<div class="brand"><div class="logo">T</div><div><h1>TITAN AI</h1><p>powered by LYRØ engine</p></div></div>
+<button class="newchat" id="newchat">＋ Nova conversa</button>
+<div class="section-label">Conversas</div><div id="threads"></div>
+<div class="side-bottom"><button class="side-btn" id="export">Exportar conversa atual</button><button class="side-btn" id="clearall">Apagar histórico local</button><div class="status" id="side-status">Histórico armazenado neste aparelho.</div></div>
+</aside>
 <main>
-<div class="toolbar"><button class="small" id="export" type="button">Exportar conversa</button><button class="small" id="clear" type="button">Limpar conversa</button></div>
-<section class="welcome" id="welcome"><h2>Olá. Eu sou LYRØ.</h2><p>Uma base inicial para seu assistente pessoal.</p></section>
-<section id="chat" aria-live="polite" aria-label="Conversa"></section>
-<div class="note" id="status">IA não conectada · histórico salvo somente neste navegador.</div>
-<form id="form"><input id="prompt" autocomplete="off" placeholder="Escreva uma mensagem..." aria-label="Mensagem"><button id="send" type="submit">Enviar</button></form>
-</main>
-<footer>LYRØ · versão inicial</footer>
+<div class="topbar"><div style="display:flex;align-items:center;gap:9px"><button class="iconbtn" id="menu" aria-label="Abrir menu">☰</button><div class="top-title" id="thread-title">Nova conversa</div></div><div class="top-actions"><select id="model" aria-label="Modelo de IA"><option value="auto">Auto · recomendado</option><option value="auto:smart">Auto · inteligente</option><option value="auto:fast">Auto · rápido</option><option value="auto:reliable">Auto · confiável</option><option value="auto:balanced">Auto · equilibrado</option><option value="auto:cheap">Auto · econômico</option></select><button class="iconbtn" id="health">Status</button></div></div>
+<section id="chat" aria-live="polite"><div class="welcome" id="welcome"><h2>Pense grande.</h2><p>O TITAN transforma ideias em trabalho de verdade.</p><div class="suggestions"><button data-prompt="Ajude-me a desenvolver um projeto do zero.">Criar um projeto</button><button data-prompt="Explique um assunto difícil de forma simples e com exemplos.">Aprender algo</button><button data-prompt="Analise esta ideia e aponte riscos e melhorias.">Analisar uma ideia</button></div></div></section>
+<div class="composer-wrap"><div class="status" id="status">Pronto · selecione Auto ou um modo de roteamento.</div><form class="composer" id="form"><textarea id="prompt" rows="1" placeholder="Converse com o TITAN..." aria-label="Mensagem"></textarea><button class="send" id="send" type="submit">Enviar</button></form><div class="hint">O TITAN pode cometer erros. Confira informações importantes.</div></div>
+</main></div>
 <script>
-const chat=document.querySelector('#chat'),form=document.querySelector('#form'),input=document.querySelector('#prompt'),welcome=document.querySelector('#welcome'),statusEl=document.querySelector('#status');
-let history=[];
-try{const saved=JSON.parse(localStorage.getItem('lyro-history')||'[]');if(Array.isArray(saved))history=saved.filter(m=>m&&['user','assistant'].includes(m.role)&&typeof m.text==='string').slice(-100)}catch{}
-function render(){chat.replaceChildren();welcome.hidden=history.length>0;for(const m of history){const el=document.createElement('div');el.className='msg '+(m.role==='user'?'user':'assistant');el.textContent=m.text;chat.append(el)}chat.scrollTop=chat.scrollHeight}
-function save(){try{localStorage.setItem('lyro-history',JSON.stringify(history.slice(-100)));statusEl.textContent='Conversa salva neste navegador.'}catch{statusEl.textContent='Não foi possível salvar. O armazenamento pode estar cheio.'}}
-let busy=false;
-form.addEventListener('submit',async e=>{
- e.preventDefault();
- const text=input.value.trim();
- if(!text||busy)return;
- history.push({role:'user',text});
- input.value='';
- busy=true;
- const send=document.querySelector('#send');
- send.disabled=true;
- send.textContent='...';
- statusEl.textContent='Enviando mensagem ao cérebro do LYRØ...';
- render();
- try{
-  const messages=history.filter(m=>m.role==='user'||m.role==='assistant').slice(-12).map(m=>({role:m.role,content:m.text}));
-  const response=await fetch('./api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages})});
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok){
-   const messages={
-    AI_BACKEND_DISABLED:'O backend de IA está preparado, mas continua desligado por segurança.',
-    AI_PROVIDER_NOT_CONFIGURED:'O provedor de IA ainda não foi configurado.',
-    MODEL_REQUEST_FAILED:'O modelo não respondeu. Tente novamente mais tarde.'
-   };
-   throw new Error(messages[data.error]||'O cérebro do LYRØ ainda não está publicado. A interface está funcionando.');
-  }
-  if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('O modelo retornou uma resposta vazia.');
-  history.push({role:'assistant',text:data.reply.trim()});
-  statusEl.textContent='Resposta recebida · histórico salvo neste navegador.';
- }catch(error){
-  history.push({role:'assistant',text:error.message||'Não consegui conectar ao servidor de IA.'});
-  statusEl.textContent='IA desconectada · histórico salvo neste navegador.';
- }finally{
-  busy=false;send.disabled=false;send.textContent='Enviar';save();render();input.focus();
- }
-});
-document.querySelector('#clear').addEventListener('click',()=>{if(!history.length)return;history=[];save();render();statusEl.textContent='Conversa apagada deste navegador.'});
-document.querySelector('#export').addEventListener('click',()=>{if(!history.length){statusEl.textContent='Ainda não há conversa para exportar.';return}const blob=new Blob([history.map(m=>(m.role==='user'?'Você':'LYRØ')+': '+m.text).join('\n\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='conversa-lyro.txt';a.click();URL.revokeObjectURL(url)});
-render();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{statusEl.textContent='Modo offline indisponível neste navegador.'}))}
+const $=s=>document.querySelector(s),app=$('#app'),chat=$('#chat'),input=$('#prompt'),statusEl=$('#status'),threadsEl=$('#threads');
+const KEY='titan-ai-state-v1';let state={threads:[],active:null},busy=false;
+function id(){return crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)}
+function current(){return state.threads.find(t=>t.id===state.active)}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state));$('#side-status').textContent='Histórico salvo neste aparelho.'}catch{$('#side-status').textContent='Armazenamento local indisponível.'}}
+function newThread(){const t={id:id(),title:'Nova conversa',messages:[],updated:Date.now()};state.threads.unshift(t);state.active=t.id;persist();render();input.focus()}
+function safeTitle(s){return s.replace(/\s+/g,' ').slice(0,42)||'Nova conversa'}
+function renderThreads(){threadsEl.replaceChildren();for(const t of state.threads){const wrap=document.createElement('div');wrap.className='thread';const b=document.createElement('button');b.textContent=t.title;b.className=t.id===state.active?'active':'';b.onclick=()=>{state.active=t.id;persist();render();closeMenu()};const d=document.createElement('button');d.textContent='×';d.className='delete';d.title='Apagar conversa';d.onclick=()=>{if(busy)return;state.threads=state.threads.filter(x=>x.id!==t.id);if(state.active===t.id)state.active=state.threads[0]?.id||null;if(!state.active)newThread();else{persist();render()}};wrap.append(b,d);threadsEl.append(wrap)}}
+function render(){const t=current();$('#thread-title').textContent=t?.title||'Nova conversa';chat.replaceChildren();if(!t||!t.messages.length){const w=document.createElement('div');w.className='welcome';w.id='welcome';w.innerHTML='<h2>Pense grande.</h2><p>O TITAN transforma ideias em trabalho de verdade.</p><div class="suggestions"><button data-prompt="Ajude-me a desenvolver um projeto do zero.">Criar um projeto</button><button data-prompt="Explique um assunto difícil de forma simples e com exemplos.">Aprender algo</button><button data-prompt="Analise esta ideia e aponte riscos e melhorias.">Analisar uma ideia</button></div>';chat.append(w)}else for(const m of t.messages){const row=document.createElement('div');row.className='message '+m.role;const av=document.createElement('div');av.className='avatar';av.textContent=m.role==='user'?'EU':'T';const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=m.content;row.append(av,bubble);chat.append(row)}chat.scrollTop=chat.scrollHeight;renderThreads()}
+function closeMenu(){app.classList.remove('menu-open')}
+$('#newchat').onclick=newThread;$('#menu').onclick=()=>app.classList.toggle('menu-open');$('#overlay').onclick=closeMenu;
+chat.addEventListener('click',e=>{const b=e.target.closest('[data-prompt]');if(b){input.value=b.dataset.prompt;input.focus()}});
+function errorText(code){return ({AI_PROVIDER_NOT_CONFIGURED:'O servidor ainda não tem as credenciais do FreeLLMAPI.',MODEL_REQUEST_FAILED:'O provedor não respondeu. Verifique o gateway e tente novamente.',INVALID_MESSAGE:'A mensagem não passou na validação.',RATE_LIMITED:'Limite temporário de requisições atingido.'})[code]||'Não foi possível concluir a solicitação.'}
+$('#form').addEventListener('submit',async e=>{e.preventDefault();const text=input.value.trim();if(!text||busy)return;if(!current())newThread();const t=current();t.messages.push({role:'user',content:text});if(t.messages.length===1)t.title=safeTitle(text);t.updated=Date.now();input.value='';busy=true;$('#send').disabled=true;$('#send').textContent='...';statusEl.textContent='Pensando...';statusEl.classList.remove('error');render();try{const response=await fetch('./api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:t.messages.slice(-20),model:$('#model').value})});const data=await response.json().catch(()=>({}));if(!response.ok)throw new Error(errorText(data.error)+(data.upstream_status?' (HTTP '+data.upstream_status+')':''));if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('O modelo retornou uma resposta vazia.');t.messages.push({role:'assistant',content:data.reply.trim(),model:data.model||$('#model').value});statusEl.textContent='Resposta recebida · '+(data.model||$('#model').value)}catch(err){t.messages.push({role:'assistant',content:'⚠ '+(err.message||'Falha de conexão.')});statusEl.textContent='Falha na conexão';statusEl.classList.add('error')}finally{busy=false;$('#send').disabled=false;$('#send').textContent='Enviar';persist();render();input.focus()}});
+input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#form').requestSubmit()}});
+$('#export').onclick=()=>{const t=current();if(!t?.messages.length){statusEl.textContent='Não há mensagens nesta conversa.';return}const content=t.messages.map(m=>(m.role==='user'?'Você':'TITAN')+': '+m.content).join('\n\n');const url=URL.createObjectURL(new Blob([content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='titan-conversa.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+$('#clearall').onclick=()=>{if(busy)return;state={threads:[],active:null};persist();newThread();statusEl.textContent='Histórico local apagado.'};
+$('#health').onclick=async()=>{statusEl.textContent='Verificando backend...';try{const r=await fetch('./api/health',{cache:'no-store'});const d=await r.json();statusEl.textContent=d.ok?'Backend online · gateway '+(d.gateway?'configurado':'não configurado'):'Backend indisponível';statusEl.classList.toggle('error',!d.ok)}catch{statusEl.textContent='Backend não publicado';statusEl.classList.add('error')}};
+try{const saved=JSON.parse(localStorage.getItem(KEY)||'null');if(saved&&Array.isArray(saved.threads)){state={threads:saved.threads.filter(t=>t&&typeof t.id==='string'&&Array.isArray(t.messages)).slice(0,60),active:saved.active};if(!current())state.active=state.threads[0]?.id||null}}catch{}
+if(!state.active)newThread();else render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));
 </script>
-</body>
-</html>
+</body></html>
